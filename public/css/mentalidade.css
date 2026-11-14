@@ -1,0 +1,270 @@
+/* Complemento de estilos para /mentalidade-faixa-preta/.
+   Carregado junto de imersao.css; reutiliza os tokens e a linha Faixa Preta (#0F0F0F + ouro Kihap). */
+
+.mfp-hero .im-in {
+  padding-block: 48px 64px;
+  align-items: center;
+  gap: 36px;
+}
+
+.mfp-hero .mfp-texto {
+  padding-bottom: 0;
+}
+
+@media (min-width: 900px) {
+  .mfp-hero .im-in {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: 56px;
+    padding-block: 80px 96px;
+    align-items: center;
+  }
+}
+
+.imersao main .mfp-hero h1 {
+  font-size: clamp(2.4rem, 1.35rem + 4.4vw, 4.75rem);
+  line-height: .94;
+}
+
+.mfp-pontos {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--im-linha-escuro);
+  display: grid;
+  gap: 14px;
+}
+
+.mfp-pontos li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  color: var(--im-sobre-escuro-2);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.mfp-pontos svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--im-ouro);
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-top: 3px;
+}
+
+.mfp-pontos b {
+  font-family: var(--im-f-marca);
+  font-weight: 700;
+  color: var(--im-sobre-escuro);
+}
+
+/* Card do formulário na dobra principal */
+.mfp-card-form {
+  background: #161514;
+  border: 2px solid var(--im-ouro);
+  border-radius: 0;
+  padding: 28px 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .mfp-card-form {
+    padding: 36px 32px;
+  }
+}
+
+.mfp-badge {
+  align-self: flex-start;
+  font: 700 .6875rem/1 var(--im-f-marca);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  background: rgba(222, 161, 41, .14);
+  color: var(--im-ouro);
+  border: 1px solid rgba(222, 161, 41, .38);
+  padding: 7px 10px;
+  border-radius: 2px;
+}
+
+.imersao main .mfp-card-titulo {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.08;
+  color: var(--im-sobre-escuro);
+  margin: 2px 0 0;
+}
+
+.imersao main .mfp-card-desc {
+  font-size: .96875rem;
+  line-height: 1.55;
+  color: var(--im-sobre-escuro-2);
+}
+
+.mfp-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.mfp-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mfp-campo label {
+  display: inline-block;
+  padding: 6px 0;
+  margin: -6px 0;
+  font: 600 .875rem/1.3 var(--im-f-marca);
+  color: var(--im-sobre-escuro);
+}
+
+.mfp-req {
+  color: var(--im-ouro);
+}
+
+.mfp-campo input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  line-height: 1.4;
+  min-height: 48px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #4a4742;
+  border-radius: 2px;
+  background: #0f0f0f;
+  color: var(--im-sobre-escuro);
+  transition: border-color 140ms var(--im-ease), background-color 140ms var(--im-ease);
+}
+
+@media (pointer: coarse) {
+  .mfp-campo input {
+    min-height: 52px;
+  }
+}
+
+.mfp-campo input::placeholder {
+  color: #8e8982;
+}
+
+.mfp-campo input:focus-visible {
+  outline: 2px solid var(--im-ouro);
+  outline-offset: 2px;
+  border-color: var(--im-ouro);
+}
+
+.mfp-campo input:is(:user-invalid, .is-invalid) {
+  border-color: #f08c80;
+  background: rgba(240, 140, 128, .08);
+}
+
+.mfp-erro {
+  font: 500 .8125rem/1.4 var(--im-f-marca);
+  color: #f08c80;
+  margin: 2px 0 0;
+}
+
+.mfp-submit {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.mfp-submit:disabled {
+  opacity: .75;
+  cursor: wait;
+}
+
+.mfp-submit:focus-visible {
+  outline: 2px solid var(--im-sobre-escuro);
+  outline-offset: 2px;
+}
+
+.mfp-aviso {
+  min-height: 1.25em;
+  font: 500 .875rem/1.45 var(--im-f-marca);
+  color: #f08c80;
+}
+
+.mfp-aviso.is-sending {
+  color: var(--im-ouro);
+}
+
+/* Estado de sucesso após envio */
+.mfp-sucesso {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.mfp-sucesso:focus {
+  outline: none;
+}
+
+.mfp-sucesso-ico {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(222, 161, 41, .16);
+  border: 1px solid var(--im-ouro);
+  color: var(--im-ouro);
+}
+
+.mfp-sucesso-ico svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.imersao main .mfp-sucesso h3 {
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--im-sobre-escuro);
+}
+
+.imersao main .mfp-sucesso p {
+  font-size: .96875rem;
+  line-height: 1.55;
+  color: var(--im-sobre-escuro-2);
+}
+
+.mfp-reset {
+  margin-top: 6px;
+}
+
+/* Espaçamento e transição entre seção escura e rodapé */
+.mfp-page .im-mestre .im-acoes {
+  margin-top: 24px;
+}
+
+.mfp-page .ed-footer {
+  border-top: 1px solid rgba(242, 240, 236, .14);
+}
+
+@media (max-width: 480px) {
+  .mfp-hero .im-in {
+    padding-block: 36px 48px;
+    gap: 28px;
+  }
+
+  .mfp-card-form {
+    padding: 24px 18px;
+  }
+}

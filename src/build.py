@@ -382,6 +382,16 @@ PAGES = [
     dict(path="/imprensa/", file="imprensa/index.html", escopo="ed-site", titulo="Imprensa · Cavenatti", descricao="Biografias de Mrs Master e Master Cavenatti para veículos, organizadores e parceiros.", corpo=IMPRENSA),
     dict(path="/contato/", file="contato/index.html", escopo="ed-site", titulo="Contato · Cavenatti", descricao="Converse sobre palestras, eventos, imprensa e parcerias com Mrs Master e Master Cavenatti.", corpo=CONTATO, scripts='<script src="/js/config.js"></script>\n'),
     dict(path="/imersao/", file="imersao/index.html", escopo="imersao", titulo="Imersão da Mentalidade Faixa Preta · Master Cavenatti", descricao="Imersão presencial com Master Cavenatti em 14 de novembro de 2026, em Brasília. Disciplina do tatame para a vida. 80 vagas.", corpo=(ROOT / "src" / "imersao_corpo.html").read_text(encoding="utf-8"), estilos='<link rel="stylesheet" href="/css/imersao.css">\n', scripts='<script src="/js/config.js"></script>\n<script src="/js/imersao.js" defer></script>\n'),
+    dict(
+        path="/mentalidade-faixa-preta/",
+        file="mentalidade-faixa-preta/index.html",
+        escopo="imersao mfp-page",
+        titulo="Mentalidade Faixa Preta · Curso Online por Master Cavenatti",
+        descricao="Curso online Mentalidade Faixa Preta, por Master Cavenatti. Do tatame para a vida: disciplina positiva, clareza e constância na prática. Cadastre-se na lista prioritária.",
+        corpo=(ROOT / "src" / "mentalidade_corpo.html").read_text(encoding="utf-8"),
+        estilos='<link rel="stylesheet" href="/css/imersao.css">\n<link rel="stylesheet" href="/css/mentalidade.css">\n',
+        scripts='<script src="/js/config.js"></script>\n<script src="/js/mentalidade.js" defer></script>\n',
+    ),
 ]
 
 for page in PAGES:
@@ -398,7 +408,8 @@ for page in PAGES:
     "  prototipo: false,\n"
     "  sheetUrl: 'https://script.google.com/macros/s/AKfycby4eLwOEmWBFy-3IvZpaCOeqI6uyniPZ1MVYwMp-6RXjOVMYwl-1FtHz9NMJDj2H6DL_A/exec',\n"
     "  checkoutIndividual: 'https://mpago.li/1Rs26z1',\n"
-    "  checkoutDupla: 'https://mpago.li/1LnY6BS'\n"
+    "  checkoutDupla: 'https://mpago.li/1LnY6BS',\n"
+    "  checkoutHotmart: ''\n"
     "};\n",
     encoding="utf-8"
 )
