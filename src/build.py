@@ -180,7 +180,7 @@ HOME = f'''
       <h3 class="ed-floating-title">Imersão Mente Faixa Preta</h3>
       <p class="ed-floating-desc">Do tatame para a vida com Master Cavenatti.</p>
     </div>
-    <a class="ed-floating-btn" href="/imersao/#inscricao">
+    <a class="ed-floating-btn" href="https://www.kihap.com.br/checkout?product=Kl0O2dmoDJUC4k0uMv8y&amp;neutral=1" data-checkout-imersao>
       <span>Garantir vaga</span>
       <span aria-hidden="true">↗</span>
     </a>
@@ -381,7 +381,7 @@ PAGES = [
     dict(path="/programas/", file="programas/index.html", escopo="ed-site ed-programs", titulo="Programas e palestras · Cavenatti", descricao="Programas, palestras e participações de Mrs Master e Master Cavenatti para empresas e eventos.", corpo=PROGRAMAS),
     dict(path="/imprensa/", file="imprensa/index.html", escopo="ed-site", titulo="Imprensa · Cavenatti", descricao="Biografias de Mrs Master e Master Cavenatti para veículos, organizadores e parceiros.", corpo=IMPRENSA),
     dict(path="/contato/", file="contato/index.html", escopo="ed-site", titulo="Contato · Cavenatti", descricao="Converse sobre palestras, eventos, imprensa e parcerias com Mrs Master e Master Cavenatti.", corpo=CONTATO, scripts='<script src="/js/config.js"></script>\n'),
-    dict(path="/imersao/", file="imersao/index.html", escopo="imersao", titulo="Imersão da Mentalidade Faixa Preta · Master Cavenatti", descricao="Imersão presencial com Master Cavenatti em 16 de janeiro de 2027, em Brasília. Disciplina do tatame para a vida. 80 vagas.", corpo=(ROOT / "src" / "imersao_corpo.html").read_text(encoding="utf-8"), estilos='<link rel="stylesheet" href="/css/imersao.css">\n', scripts='<script src="/js/config.js"></script>\n<script src="/js/imersao.js" defer></script>\n'),
+    dict(path="/imersao/", file="imersao/index.html", escopo="imersao", titulo="Imersão da Mentalidade Faixa Preta · Master Cavenatti", descricao="Imersão presencial com Master Cavenatti em 16 de janeiro de 2027, em Brasília. Disciplina do tatame para a vida. 80 vagas.", corpo=(ROOT / "src" / "imersao_corpo.html").read_text(encoding="utf-8"), estilos='<link rel="stylesheet" href="/css/imersao.css">\n', scripts=f'<script src="/js/config.js?v={VER}"></script>\n<script src="/js/imersao.js?v={VER}" defer></script>\n'),
     dict(
         path="/mentalidade-faixa-preta/",
         file="mentalidade-faixa-preta/index.html",
@@ -400,15 +400,16 @@ for page in PAGES:
     html = layout(page["path"], page["titulo"], page["descricao"], page["corpo"], page.get("escopo", ""), page.get("scripts", ""), page.get("estilos", ""))
     target.write_text(relativizar(html, page["file"]), encoding="utf-8")
 
-# A prévia nunca simula um envio real. O checkout da Imersão permanece pendente.
+# Configuração global do site (checkout da Imersão aponta direto para o checkout Kihap).
 (OUT / "js").mkdir(exist_ok=True)
 (OUT / "js" / "config.js").write_text(
     "window.CAVENATTI = {\n"
     "  formEndpoint: '',\n"
     "  prototipo: false,\n"
     "  sheetUrl: 'https://script.google.com/macros/s/AKfycby4eLwOEmWBFy-3IvZpaCOeqI6uyniPZ1MVYwMp-6RXjOVMYwl-1FtHz9NMJDj2H6DL_A/exec',\n"
-    "  checkoutIndividual: 'https://mpago.li/1Rs26z1',\n"
-    "  checkoutDupla: 'https://mpago.li/1LnY6BS',\n"
+    "  checkoutImersao: 'https://www.kihap.com.br/checkout?product=Kl0O2dmoDJUC4k0uMv8y&neutral=1',\n"
+    "  checkoutIndividual: 'https://www.kihap.com.br/checkout?product=Kl0O2dmoDJUC4k0uMv8y&neutral=1',\n"
+    "  checkoutDupla: 'https://www.kihap.com.br/checkout?product=Kl0O2dmoDJUC4k0uMv8y&neutral=1',\n"
     "  checkoutHotmart: ''\n"
     "};\n",
     encoding="utf-8"
