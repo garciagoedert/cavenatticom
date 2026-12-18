@@ -130,6 +130,7 @@
 
 /* ingressos */
 .im-ingressos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:stretch}
+.im-ingressos-unico{grid-template-columns:minmax(0,520px)}
 .im-ing{background:var(--im-cartao);border:1px solid var(--im-linha);border-radius:0;padding:32px;display:flex;flex-direction:column;gap:14px}
 .im-ing.im-destaque{border:2px solid var(--im-ouro)}
 .im-ing .im-tag{align-self:flex-start;font:600 .6875rem/1 var(--im-f-marca);letter-spacing:.16em;text-transform:uppercase;background:var(--im-ouro-tinta);color:var(--im-ouro-texto);padding:7px 10px;border-radius:2px}

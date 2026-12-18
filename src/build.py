@@ -8,6 +8,8 @@ import time
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public"
 VER = int(time.time())
+CHECKOUT_IMERSAO = "https://www.kihap.com.br/checkout?product=Kl0O2dmoDJUC4k0uMv8y&neutral=1"
+CHECKOUT_IMERSAO_HTML = escape(CHECKOUT_IMERSAO)
 FONTES = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap"
 NAV = [
     ("/fernanda/", "Mrs Master"),
@@ -113,6 +115,23 @@ HOME = f'''
   <div class="ed-home-hero-bottom in"><span>Esporte</span><span>Educação</span><span>Família</span><span>Liderança</span></div>
 </section>
 
+<section class="ed-imersao-banner" id="imersao-destaque" aria-labelledby="home-imersao-title">
+  <div class="in ed-imersao-banner-grid">
+    <div class="ed-imersao-banner-copy">
+      <p class="ed-eyebrow">Próxima edição · 16 de janeiro de 2027 · Brasília</p>
+      <h2 id="home-imersao-title">Imersão da Mentalidade Faixa Preta</h2>
+      <p>Do tatame para a vida. Um dia presencial com Master Cavenatti para transformar clareza e disciplina em prática diária.</p>
+    </div>
+    <div class="ed-imersao-banner-card">
+      <p class="ed-eyebrow">Ingresso individual</p>
+      <p class="ed-imersao-price"><small>R$</small>347</p>
+      <p class="ed-imersao-meta">Sábado, das 13h às 19h · Asa Auditorium · 80 vagas</p>
+      <a class="ed-imersao-btn" href="{CHECKOUT_IMERSAO_HTML}" data-checkout-imersao>Garantir minha vaga<span aria-hidden="true">↗</span></a>
+      <a class="ed-text-link" href="/imersao/">Ver programação completa ↗</a>
+    </div>
+  </div>
+</section>
+
 <section class="ed-founders ed-section in" aria-labelledby="fundadores-title">
   {header_section('01', 'Os fundadores', 'Duas vozes. Autoridades próprias.', 'fundadores-title')}
   <div class="ed-founder-grid">
@@ -160,7 +179,7 @@ HOME = f'''
 
 <section class="ed-event ed-section" aria-labelledby="event-title"><div class="in ed-event-grid">
   <div class="ed-event-image">{imagem('/imersao/master-palestra.jpg', 'Master Cavenatti apresentando uma ideia diante de uma plateia')}</div>
-  <div class="ed-event-copy"><p class="ed-eyebrow">16 de janeiro de 2027 · Brasília · por Master Cavenatti</p><h2 id="event-title">Imersão da Mentalidade Faixa Preta</h2><p>Do tatame para a vida. Um dia presencial para trabalhar a distância entre saber o que importa e conseguir colocar em prática.</p>{cta('/imersao/', 'Conheça a Imersão')}</div>
+  <div class="ed-event-copy"><p class="ed-eyebrow">16 de janeiro de 2027 · Brasília · por Master Cavenatti</p><h2 id="event-title">Imersão da Mentalidade Faixa Preta</h2><p>Do tatame para a vida. Um dia presencial para trabalhar a distância entre saber o que importa e conseguir colocar em prática.</p><div class="ed-actions"><a class="ed-button" href="{CHECKOUT_IMERSAO_HTML}" data-checkout-imersao>Garantir vaga · R$ 347<span aria-hidden="true">↗</span></a>{cta('/imersao/', 'Conheça a Imersão', True)}</div></div>
 </div></section>
 
 <section class="ed-products ed-section in" aria-labelledby="home-products-title">
@@ -180,7 +199,7 @@ HOME = f'''
       <h3 class="ed-floating-title">Imersão Mente Faixa Preta</h3>
       <p class="ed-floating-desc">Do tatame para a vida com Master Cavenatti.</p>
     </div>
-    <a class="ed-floating-btn" href="https://www.kihap.com.br/checkout?product=Kl0O2dmoDJUC4k0uMv8y&amp;neutral=1" data-checkout-imersao>
+    <a class="ed-floating-btn" href="{CHECKOUT_IMERSAO_HTML}" data-checkout-imersao>
       <span>Garantir vaga</span>
       <span aria-hidden="true">↗</span>
     </a>
@@ -381,7 +400,7 @@ PAGES = [
     dict(path="/programas/", file="programas/index.html", escopo="ed-site ed-programs", titulo="Programas e palestras · Cavenatti", descricao="Programas, palestras e participações de Mrs Master e Master Cavenatti para empresas e eventos.", corpo=PROGRAMAS),
     dict(path="/imprensa/", file="imprensa/index.html", escopo="ed-site", titulo="Imprensa · Cavenatti", descricao="Biografias de Mrs Master e Master Cavenatti para veículos, organizadores e parceiros.", corpo=IMPRENSA),
     dict(path="/contato/", file="contato/index.html", escopo="ed-site", titulo="Contato · Cavenatti", descricao="Converse sobre palestras, eventos, imprensa e parcerias com Mrs Master e Master Cavenatti.", corpo=CONTATO, scripts='<script src="/js/config.js"></script>\n'),
-    dict(path="/imersao/", file="imersao/index.html", escopo="imersao", titulo="Imersão da Mentalidade Faixa Preta · Master Cavenatti", descricao="Imersão presencial com Master Cavenatti em 16 de janeiro de 2027, em Brasília. Disciplina do tatame para a vida. 80 vagas.", corpo=(ROOT / "src" / "imersao_corpo.html").read_text(encoding="utf-8"), estilos='<link rel="stylesheet" href="/css/imersao.css">\n', scripts=f'<script src="/js/config.js?v={VER}"></script>\n<script src="/js/imersao.js?v={VER}" defer></script>\n'),
+    dict(path="/imersao/", file="imersao/index.html", escopo="imersao", titulo="Imersão da Mentalidade Faixa Preta · Master Cavenatti", descricao="Imersão presencial com Master Cavenatti em 16 de janeiro de 2027, em Brasília. Disciplina do tatame para a vida. 80 vagas.", corpo=(ROOT / "src" / "imersao_corpo.html").read_text(encoding="utf-8"), estilos=f'<link rel="stylesheet" href="/css/imersao.css?v={VER}">\n', scripts=f'<script src="/js/config.js?v={VER}"></script>\n<script src="/js/imersao.js?v={VER}" defer></script>\n'),
     dict(
         path="/mentalidade-faixa-preta/",
         file="mentalidade-faixa-preta/index.html",
@@ -407,9 +426,8 @@ for page in PAGES:
     "  formEndpoint: '',\n"
     "  prototipo: false,\n"
     "  sheetUrl: 'https://script.google.com/macros/s/AKfycby4eLwOEmWBFy-3IvZpaCOeqI6uyniPZ1MVYwMp-6RXjOVMYwl-1FtHz9NMJDj2H6DL_A/exec',\n"
-    "  checkoutImersao: 'https://www.kihap.com.br/checkout?product=Kl0O2dmoDJUC4k0uMv8y&neutral=1',\n"
-    "  checkoutIndividual: 'https://www.kihap.com.br/checkout?product=Kl0O2dmoDJUC4k0uMv8y&neutral=1',\n"
-    "  checkoutDupla: 'https://www.kihap.com.br/checkout?product=Kl0O2dmoDJUC4k0uMv8y&neutral=1',\n"
+    f"  checkoutImersao: '{CHECKOUT_IMERSAO}',\n"
+    f"  checkoutIndividual: '{CHECKOUT_IMERSAO}',\n"
     "  checkoutHotmart: ''\n"
     "};\n",
     encoding="utf-8"
