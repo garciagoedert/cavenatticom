@@ -15,7 +15,7 @@ NAV = [
     ("/fernanda/", "Mrs Master"),
     ("/master/", "Master"),
     ("/programas/", "Programas e palestras"),
-    ("/imersao/", "Imersão 16/01"),
+    ("/imersao/", "Imersão 23/01"),
     ("/imprensa/", "Imprensa"),
     ("/contato/", "Contato"),
 ]
@@ -90,7 +90,7 @@ def layout(path, titulo, descricao, corpo, escopo="", scripts="", estilos=""):
 <main id="principal">{corpo}</main>
 <footer class="ed-footer"><div class="in ed-footer-grid">
   <div><span class="ed-footer-brand">MRS &amp; MR MASTER<br><strong>CAVENATTI</strong></span><p>Fundadores da Kihap. Duas trajetórias, uma construção em conjunto.</p></div>
-  <div><p class="ed-eyebrow">Explore</p><a href="/fernanda/">Mrs Master</a><a href="/master/">Master</a><a href="/programas/">Programas e palestras</a><a href="/imersao/">Imersão 16/01</a></div>
+  <div><p class="ed-eyebrow">Explore</p><a href="/fernanda/">Mrs Master</a><a href="/master/">Master</a><a href="/programas/">Programas e palestras</a><a href="/imersao/">Imersão 23/01</a></div>
   <div><p class="ed-eyebrow">Converse com a equipe</p><p>Para palestras, imprensa e parcerias.</p><a class="ed-footer-contact" href="/contato/">Entrar em contato ↗</a></div>
 </div></footer>
 {scripts}<script src="/js/site.js?v={VER}" defer></script>
@@ -118,14 +118,14 @@ HOME = f'''
 <section class="ed-imersao-banner" id="imersao-destaque" aria-labelledby="home-imersao-title">
   <div class="in ed-imersao-banner-grid">
     <div class="ed-imersao-banner-copy">
-      <p class="ed-eyebrow">Próxima edição · 16 de janeiro de 2027 · Brasília</p>
+      <p class="ed-eyebrow">Próxima edição · 23 de janeiro de 2027 · Brasília</p>
       <h2 id="home-imersao-title">Imersão da Mentalidade Faixa Preta</h2>
       <p>Do tatame para a vida. Um dia presencial com Master Cavenatti para transformar clareza e disciplina em prática diária.</p>
     </div>
     <div class="ed-imersao-banner-card">
       <p class="ed-eyebrow">Ingresso individual</p>
       <p class="ed-imersao-price"><small>R$</small>347</p>
-      <p class="ed-imersao-meta">Sábado, das 13h às 19h · Asa Auditorium · 80 vagas</p>
+      <p class="ed-imersao-meta">Sábado, das 09h às 18h · Asa Auditorium · 80 vagas</p>
       <a class="ed-imersao-btn" href="{CHECKOUT_IMERSAO_HTML}" data-checkout-imersao>Garantir minha vaga<span aria-hidden="true">↗</span></a>
       <a class="ed-text-link" href="/imersao/">Ver programação completa ↗</a>
     </div>
@@ -179,7 +179,7 @@ HOME = f'''
 
 <section class="ed-event ed-section" aria-labelledby="event-title"><div class="in ed-event-grid">
   <div class="ed-event-image">{imagem('/imersao/master-palestra.jpg', 'Master Cavenatti apresentando uma ideia diante de uma plateia')}</div>
-  <div class="ed-event-copy"><p class="ed-eyebrow">16 de janeiro de 2027 · Brasília · por Master Cavenatti</p><h2 id="event-title">Imersão da Mentalidade Faixa Preta</h2><p>Do tatame para a vida. Um dia presencial para trabalhar a distância entre saber o que importa e conseguir colocar em prática.</p><div class="ed-actions"><a class="ed-button" href="{CHECKOUT_IMERSAO_HTML}" data-checkout-imersao>Garantir vaga · R$ 347<span aria-hidden="true">↗</span></a>{cta('/imersao/', 'Conheça a Imersão', True)}</div></div>
+  <div class="ed-event-copy"><p class="ed-eyebrow">23 de janeiro de 2027 · Brasília · por Master Cavenatti</p><h2 id="event-title">Imersão da Mentalidade Faixa Preta</h2><p>Do tatame para a vida. Um dia presencial para trabalhar a distância entre saber o que importa e conseguir colocar em prática.</p><div class="ed-actions"><a class="ed-button" href="{CHECKOUT_IMERSAO_HTML}" data-checkout-imersao>Garantir vaga · R$ 347<span aria-hidden="true">↗</span></a>{cta('/imersao/', 'Conheça a Imersão', True)}</div></div>
 </div></section>
 
 <section class="ed-products ed-section in" aria-labelledby="home-products-title">
@@ -194,7 +194,7 @@ HOME = f'''
 <aside class="ed-floating-cta" id="floating-imersao" aria-label="Destaque da Imersão" aria-hidden="true">
   <div class="ed-floating-inner">
     <button class="ed-floating-close" id="close-floating-cta" type="button" aria-label="Fechar aviso">×</button>
-    <div class="ed-floating-tag">16 JAN · BRASÍLIA</div>
+    <div class="ed-floating-tag">23 JAN · BRASÍLIA</div>
     <div class="ed-floating-body">
       <h3 class="ed-floating-title">Imersão Mente Faixa Preta</h3>
       <p class="ed-floating-desc">Do tatame para a vida com Master Cavenatti.</p>
@@ -355,11 +355,11 @@ PROGRAMAS = f'''
     <article><span class="ed-offer-mark ed-duo-mark">03</span><div><p class="ed-eyebrow">Com os dois</p><h3>Uma construção em conjunto</h3><p>Consulte uma participação conjunta sobre a trajetória dos fundadores e a experiência de construir a Kihap.</p><span class="ed-offer-meta">Para empresas e eventos</span></div><a href="/contato/?assunto=Participa%C3%A7%C3%A3o%20dos%20dois">Consultar ↗</a></article>
   </div>
 </section>
-<section class="ed-event ed-section" aria-labelledby="program-event-title"><div class="in ed-event-grid"><div class="ed-event-image">{imagem('/imersao/master-palestra.jpg', 'Master Cavenatti apresentando uma ideia diante de uma plateia')}</div><div class="ed-event-copy"><p class="ed-eyebrow">Evento presencial · 16 de janeiro de 2027 · Brasília</p><h2 id="program-event-title">Imersão da Mentalidade Faixa Preta</h2><p>Um dia prático com Master Cavenatti. A página da Imersão traz a proposta, a programação e as informações de inscrição criadas para essa experiência.</p>{cta('/imersao/', 'Ver página completa da Imersão')}</div></div></section>
+<section class="ed-event ed-section" aria-labelledby="program-event-title"><div class="in ed-event-grid"><div class="ed-event-image">{imagem('/imersao/master-palestra.jpg', 'Master Cavenatti apresentando uma ideia diante de uma plateia')}</div><div class="ed-event-copy"><p class="ed-eyebrow">Evento presencial · 23 de janeiro de 2027 · Brasília</p><h2 id="program-event-title">Imersão da Mentalidade Faixa Preta</h2><p>Um dia prático com Master Cavenatti. A página da Imersão traz a proposta, a programação e as informações de inscrição criadas para essa experiência.</p>{cta('/imersao/', 'Ver página completa da Imersão')}</div></div></section>
 <section class="ed-products ed-section in" aria-labelledby="products-title">
   {header_section('02', 'Programas', 'Escolha como aprofundar essa jornada.', 'products-title')}
   <div class="ed-product-grid">
-    <article><p class="ed-eyebrow">Presencial · Master Cavenatti</p><h3>Imersão da Mentalidade Faixa Preta</h3><p>16 de janeiro de 2027, em Brasília. Um dia dedicado a transformar intenção em prática.</p><a class="ed-text-link" href="/imersao/">Programação e ingressos ↗</a></article>
+    <article><p class="ed-eyebrow">Presencial · Master Cavenatti</p><h3>Imersão da Mentalidade Faixa Preta</h3><p>23 de janeiro de 2027, em Brasília. Um dia dedicado a transformar intenção em prática.</p><a class="ed-text-link" href="/imersao/">Programação e ingressos ↗</a></article>
     <article><p class="ed-eyebrow">Curso online · com os dois</p><h3>Introdução à Mente Faixa Preta</h3><p>Mrs Master e Master Cavenatti conduzem este curso online. Converse com a equipe para conhecer conteúdo e acesso.</p><a class="ed-text-link" href="/contato/?assunto=Introdu%C3%A7%C3%A3o%20%C3%A0%20Mente%20Faixa%20Preta">Solicitar informações ↗</a></article>
     <article><p class="ed-eyebrow">Programa</p><h3>Academy</h3><p>O Academy também faz parte das experiências Cavenatti. Consulte a proposta e as condições de participação.</p><a class="ed-text-link" href="/contato/?assunto=Academy">Solicitar informações ↗</a></article>
   </div>
@@ -400,7 +400,7 @@ PAGES = [
     dict(path="/programas/", file="programas/index.html", escopo="ed-site ed-programs", titulo="Programas e palestras · Cavenatti", descricao="Programas, palestras e participações de Mrs Master e Master Cavenatti para empresas e eventos.", corpo=PROGRAMAS),
     dict(path="/imprensa/", file="imprensa/index.html", escopo="ed-site", titulo="Imprensa · Cavenatti", descricao="Biografias de Mrs Master e Master Cavenatti para veículos, organizadores e parceiros.", corpo=IMPRENSA),
     dict(path="/contato/", file="contato/index.html", escopo="ed-site", titulo="Contato · Cavenatti", descricao="Converse sobre palestras, eventos, imprensa e parcerias com Mrs Master e Master Cavenatti.", corpo=CONTATO, scripts='<script src="/js/config.js"></script>\n'),
-    dict(path="/imersao/", file="imersao/index.html", escopo="imersao", titulo="Imersão da Mentalidade Faixa Preta · Master Cavenatti", descricao="Imersão presencial com Master Cavenatti em 16 de janeiro de 2027, em Brasília. Disciplina do tatame para a vida. 80 vagas.", corpo=(ROOT / "src" / "imersao_corpo.html").read_text(encoding="utf-8"), estilos=f'<link rel="stylesheet" href="/css/imersao.css?v={VER}">\n', scripts=f'<script src="/js/config.js?v={VER}"></script>\n<script src="/js/imersao.js?v={VER}" defer></script>\n'),
+    dict(path="/imersao/", file="imersao/index.html", escopo="imersao", titulo="Imersão da Mentalidade Faixa Preta · Master Cavenatti", descricao="Imersão presencial com Master Cavenatti em 23 de janeiro de 2027, em Brasília. Disciplina do tatame para a vida. 80 vagas.", corpo=(ROOT / "src" / "imersao_corpo.html").read_text(encoding="utf-8"), estilos=f'<link rel="stylesheet" href="/css/imersao.css?v={VER}">\n', scripts=f'<script src="/js/config.js?v={VER}"></script>\n<script src="/js/imersao.js?v={VER}" defer></script>\n'),
     dict(
         path="/mentalidade-faixa-preta/",
         file="mentalidade-faixa-preta/index.html",
